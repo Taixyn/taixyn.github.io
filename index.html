@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taixyn · Video Ad Editor</title>
+<meta name="description" content="Taixyn (Wartamy Santos), video ad editor for Meta and TikTok: creator UGC, AI UGC, hook variations and resizes. 40 ads shipped in one month.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#49d6ac">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Taixyn · Video Ad Editor">
+<meta property="og:description" content="Taixyn (Wartamy Santos), video ad editor for Meta and TikTok: creator UGC, AI UGC, hook variations and resizes. 40 ads shipped in one month.">
+<meta property="og:image" content="https://taixynedit2026-bot.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://taixynedit2026-bot.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://taixynedit2026-bot.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: the Carrd's mint field with blue hatch strokes and orange pill CTA, reworked as a serious ad-editor reel:
+   hero -> selected ads (phones) -> hook test -> one ad every placement -> statics -> test pack -> other work -> contact */
+:root{
+  --mint:#49d6ac; --mint-ink:#0f1a2e; --hatch:#3b5dad; --orange:#ed481a; --orange-ink:#fff;
+  --bg:#f3f7f5; --surface:#ffffff; --ink:#0f1a2e; --muted:#4c5a6b; --line:#d5e3dc; --accent:#0e8a66;
+  --phone:#0b0f1f;
+  --display:'Archivo Black','Arial Black',Impact,sans-serif;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --body:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1322; --surface:#151d31; --ink:#e8eef2; --muted:#a3afc0; --line:#26314a; --accent:#49d6ac; --phone:#000; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1322; --surface:#151d31; --ink:#e8eef2; --muted:#a3afc0; --line:#26314a; --accent:#49d6ac; --phone:#000; color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+.label{font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.tc{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+/* Hero: mint + hatch strokes (from the Carrd) */
+.hero{position:relative;overflow:hidden;background-color:var(--mint);color:var(--mint-ink);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg stroke='%233b5dad' stroke-width='3' stroke-linecap='round' opacity='.32'%3E%3Cpath d='M20 40l16-16M28 46l16-16M36 52l16-16'/%3E%3Cpath d='M150 30l-6 22M158 30l-6 22M166 30l-6 22M174 30l-6 22'/%3E%3Cpath d='M110 130l30 12M106 140l30 12M102 150l30 12'/%3E%3Cpath d='M30 170l14-20M40 174l14-20'/%3E%3Cpath d='M190 160v24M198 160v24M206 160v24'/%3E%3C/g%3E%3C/svg%3E");
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.75rem);padding-bottom:3rem}
+.hero .wrap{display:grid;gap:1.4rem}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1.5rem}
+.rec{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.rec i{width:10px;height:10px;border-radius:50%;background:var(--orange);animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+.big{font-family:var(--display);font-size:clamp(3.1rem,11vw,8.6rem);line-height:.86;letter-spacing:-.03em}
+.big em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;font-size:1.06em}
+.who{display:grid;gap:.25rem;max-width:56ch}
+.who strong{font-size:1.3rem;font-weight:700}
+.who span{font-size:1.05rem}
+.film{height:2px;background:repeating-linear-gradient(90deg,currentColor 0 7px,transparent 7px 11px);opacity:.5}
+.stats{display:flex;flex-wrap:wrap;gap:1rem 2.5rem}
+.stats div{display:grid}
+.stats b{font-family:var(--display);font-size:clamp(1.6rem,4vw,2.3rem);line-height:1}
+.stats span{font-size:13px;font-weight:600;letter-spacing:.04em}
+.cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--orange);color:var(--orange-ink);font-weight:700;font-size:15px;letter-spacing:.04em;text-decoration:none;padding:.8rem 1.4rem;border-radius:999px;box-shadow:0 10px 24px -10px rgba(237,72,26,.8)}
+.cta:hover{filter:brightness(1.08)}
+.row{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
+.ghost{font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+
+section{padding-block:3.75rem}
+section + section{border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:.75rem 2rem;margin-bottom:2rem}
+.head h2{font-family:var(--display);font-size:clamp(1.8rem,4.2vw,2.8rem);letter-spacing:-.02em;line-height:1}
+.head h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+.head p{max-width:46ch;color:var(--muted)}
+
+/* Reel of phones */
+.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.25rem 1.75rem}
+.clip{display:grid;gap:.8rem;align-content:start;min-width:0}
+.phone{position:relative;aspect-ratio:9/16;max-width:100%;border-radius:24px;overflow:hidden;background:var(--phone);border:6px solid var(--phone);box-shadow:0 20px 40px -24px rgba(15,26,46,.6)}
+.phone video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.tag{justify-self:start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .6rem;border-radius:999px;background:var(--mint);color:var(--mint-ink)}
+.clip h3{font-size:1.12rem;font-weight:700}
+.clip p{color:var(--muted);font-size:15px}
+.meta{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:.55rem}
+
+/* Hook test */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:1.75rem;align-items:center}
+.ab .phone{max-width:300px}
+.ab figure{margin:0;display:grid;gap:.6rem;justify-items:start;min-width:0}
+.ab figcaption{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.ab figcaption b{color:var(--ink);font-family:var(--body)}
+.note{display:grid;gap:1rem}
+.note h3{font-family:var(--display);font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.05}
+.note p{color:var(--muted)}
+
+/* Placements */
+.fmts{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:end}
+.fmts figure{margin:0;display:grid;gap:.5rem;min-width:0}
+.fmts img{display:block;height:clamp(120px,20vw,220px);width:auto;max-width:100%;border-radius:12px;border:4px solid var(--phone);object-fit:cover}
+.fmts figcaption{font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+/* Statics */
+.statics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.statics img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+
+/* Test pack */
+.offer{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(1.5rem,4vw,2.75rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2rem;align-items:center}
+.offer .num{font-family:var(--display);font-size:clamp(4rem,12vw,7.5rem);line-height:.8;color:var(--accent)}
+.offer .num small{font-family:var(--serif);font-style:italic;font-weight:400;font-size:.42em;color:var(--ink);margin-left:.25rem}
+.offer h2{font-family:var(--display);font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.05;letter-spacing:-.02em;margin-top:.75rem}
+.offer ol{margin:0;padding:0;list-style:none;display:grid;gap:.85rem;counter-reset:s}
+.offer li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.5rem;counter-increment:s}
+.offer li::before{content:"0" counter(s);font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:.2rem}
+.offer li b{display:block}
+.offer li span{color:var(--muted);font-size:15px}
+
+/* Other work: small, link-out list */
+.other{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.5rem 3rem}
+.other h2{font-family:var(--display);font-size:1.5rem;line-height:1.05}
+.other p{color:var(--muted);font-size:15px;margin-top:.5rem}
+.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}
+.links li{border-bottom:1px solid var(--line);min-width:0}
+.links a{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;text-decoration:none;font-size:15px}
+.links a:hover span:first-child{text-decoration:underline}
+.links .tc{white-space:nowrap}
+
+/* Contact */
+.contact{display:grid;gap:1.25rem;justify-items:start}
+.contact .big{font-size:clamp(2.4rem,7vw,4.6rem)}
+.contact p{color:var(--muted);max-width:52ch}
+.handles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 2rem;width:100%;border-top:1px solid var(--line)}
+.handles div{padding:.9rem 0;border-bottom:1px solid var(--line);display:grid;gap:.15rem;min-width:0}
+.handles a,.handles code{font-weight:600;overflow-wrap:anywhere;font-family:var(--body);font-size:15px}
+footer{padding-block:2rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+
+@media (max-width:900px){
+  .reel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ab .note{grid-column:1/-1}
+  .offer,.other{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .reel{grid-template-columns:minmax(0,1fr)}
+  .reel .phone{max-width:340px}
+  .statics{grid-template-columns:minmax(0,1fr)}
+  .links{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.rec i{animation:none}}
+video:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="rec"><i></i>Taixyn · Video ad editor</div>
+      <span class="tc" style="color:inherit;opacity:.8">Remote · Brazil · UTC−3</span>
+    </div>
+    <h1 class="big">Hooks<br><em>that</em> stick.</h1>
+    <div class="film"></div>
+    <div class="who">
+      <strong>Wartamy Santos</strong>
+      <span>I edit direct-response video ads for Meta and TikTok: creator UGC, AI UGC with lip-sync, hook variations and resizes. Every ad below ran for a US app.</span>
+    </div>
+    <div class="stats">
+      <div><b>40</b><span>ads shipped in one month</span></div>
+      <div><b>H1 / H2</b><span>hook variants ready to test</span></div>
+      <div><b>4</b><span>placements per ad</span></div>
+    </div>
+    <div class="row">
+      <a class="cta" href="#contact">Send me one ad</a>
+      <a class="ghost" href="#work">Watch the ads</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <h2>Selected <em>ads</em></h2>
+        <p>Client: CrownCards, a US app for opening packs of real trading cards and collectibles. Tap a phone to play with sound.</p>
+      </div>
+      <div class="reel">
+        <article class="clip">
+          <div class="phone"><video src="media/birthday-rip.mp4" poster="media/birthday-rip.jpg" controls playsinline preload="none"></video></div>
+          <span class="tag">Creator UGC</span>
+          <h3>The birthday rip</h3>
+          <p>A long stream cut into one story: his birthday rip, $119K back. The value is on screen from the first second.</p>
+          <div class="meta"><span class="tc">9:16 · 0:42</span><span class="tc">Stream → ad</span></div>
+        </article>
+        <article class="clip">
+          <div class="phone"><video src="media/two-rolexes.mp4" poster="media/two-rolexes.jpg" controls playsinline preload="none"></video></div>
+          <span class="tag">Creator UGC</span>
+          <h3>Two Rolexes</h3>
+          <p>Two Rolex pulls in one session, the real value held on screen and full-cam reactions on every turn.</p>
+          <div class="meta"><span class="tc">9:16 · 0:42</span><span class="tc">Stream → ad</span></div>
+        </article>
+        <article class="clip">
+          <div class="phone"><video src="media/mew-99999.mp4" poster="media/mew-99999.jpg" controls playsinline preload="none"></video></div>
+          <span class="tag">Creator UGC</span>
+          <h3>The $99,999 pull</h3>
+          <p>The pack says "up to $100,000". The hook proves it in one line, the body shows the rip.</p>
+          <div class="meta"><span class="tc">9:16 · 0:41</span><span class="tc">Stream → ad</span></div>
+        </article>
+        <article class="clip">
+          <div class="phone"><video src="media/ai-ugc-psa.mp4" poster="media/ai-ugc-psa.jpg" controls playsinline preload="none"></video></div>
+          <span class="tag">AI UGC</span>
+          <h3>"Still waiting since March"</h3>
+          <p>AI creator with lip-sync, mixed with real app footage and a real graded card. Black Friday angle.</p>
+          <div class="meta"><span class="tc">9:16 · 0:42</span><span class="tc">AI actor + lip-sync</span></div>
+        </article>
+        <article class="clip">
+          <div class="phone"><video src="media/rip-song.mp4" poster="media/rip-song.jpg" controls playsinline preload="none"></video></div>
+          <span class="tag">AI song</span>
+          <h3>The rip song</h3>
+          <p>A 30-second song ad built with AI-generated UGC, real app footage and kinetic captions on the beat.</p>
+          <div class="meta"><span class="tc">9:16 · 0:29</span><span class="tc">Music-led</span></div>
+        </article>
+        <article class="clip">
+          <div class="phone"><video src="media/asmr-rip.mp4" poster="media/asmr-rip.jpg" controls playsinline preload="none"></video></div>
+          <span class="tag">ASMR</span>
+          <h3>Sound on, no talking</h3>
+          <p>A pack opening carried by sound design alone, with no voiceover.</p>
+          <div class="meta"><span class="tc">9:16 · 0:26</span><span class="tc">Sound design</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>Same ad, <em>two</em> hooks</h2>
+        <p>Two openings on the same cut, so the account can test the first seconds without paying for a new edit.</p>
+      </div>
+      <div class="ab">
+        <figure>
+          <div class="phone"><video src="media/hook-a.mp4" poster="media/hook-a.jpg" autoplay muted loop playsinline aria-label="Hook A, first 7 seconds"></video></div>
+          <figcaption><b>H1</b> · "One pack. Five cards."</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><video src="media/hook-b.mp4" poster="media/hook-b.jpg" autoplay muted loop playsinline aria-label="Hook B, first 7 seconds"></video></div>
+          <figcaption><b>H2</b> · "Most packs: one shot."</figcaption>
+        </figure>
+        <div class="note">
+          <span class="label">First 7 seconds, muted</span>
+          <h3>Motion in frame one. Eight words or fewer. A payoff the ad delivers.</h3>
+          <p>The body stays the same. Only the opening line and its framing change, so the test reads one variable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>One ad, <em>every</em> placement</h2>
+        <p>Reels and TikTok, feed, square and landscape, with captions and the value kept inside each safe zone.</p>
+      </div>
+      <div class="fmts">
+        <figure><img src="media/fmt-9x16.jpg" alt="The $99,999 ad in 9:16"><figcaption>9:16 · Reels, TikTok</figcaption></figure>
+        <figure><img src="media/fmt-4x5.jpg" alt="The same ad in 4:5"><figcaption>4:5 · Feed</figcaption></figure>
+        <figure><img src="media/fmt-1x1.jpg" alt="The same ad in 1:1"><figcaption>1:1 · Square</figcaption></figure>
+        <figure><img src="media/fmt-16x9.jpg" alt="The same ad in 16:9"><figcaption>16:9 · In-stream</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>Statics <em>too</em></h2>
+        <p>Black Friday statics built from real app screens and real graded cards, offer as the headline.</p>
+      </div>
+      <div class="statics">
+        <img src="media/static-1.jpg" alt="Black Friday static: receipt layout with a graded card">
+        <img src="media/static-2.jpg" alt="Black Friday static: three steps to claim the offer">
+        <img src="media/static-3.jpg" alt="Black Friday static: graded card with its estimated value">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="offer">
+        <div>
+          <span class="label">Test pack</span>
+          <div class="num">3<small>variations</small></div>
+          <h2>One running ad in.<br>Three new versions out in 48 hours.</h2>
+        </div>
+        <ol>
+          <li><div><b>Send the ad</b><span>A Drive or Frame.io link to an ad that is live now, or the raw footage behind it.</span></div></li>
+          <li><div><b>Quick brief</b><span>Audience, offer and what the ad must not say. Ten minutes in chat is enough.</span></div></li>
+          <li><div><b>Three cuts in 48 h</b><span>New hooks, pacing and captions, delivered on Frame.io for frame-accurate notes.</span></div></li>
+          <li><div><b>One round of changes</b><span>Then per-ad pricing or a monthly package if the numbers hold.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap other">
+      <div>
+        <span class="label">Before ads</span>
+        <h2>Creator and gaming edits</h2>
+        <p>Long-form YouTube and shorts for Brazilian streamers. Opens on YouTube.</p>
+      </div>
+      <ul class="links">
+        <li><a href="https://www.youtube.com/watch?v=b2ssUUjEWbU" target="_blank" rel="noopener"><span>FMMistas incomodando</span><span class="tc">Long form · 17:54</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=qVk1ta5Hqpc" target="_blank" rel="noopener"><span>Ela desafiou um fuzileiro</span><span class="tc">Long form · 17:55</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=7Jes_ttERSY" target="_blank" rel="noopener"><span>Luiza · Valorant</span><span class="tc">Short · 0:33</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=qWDnwwqtHLI" target="_blank" rel="noopener"><span>Furq · Valorant</span><span class="tc">Short · 0:15</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=OKvTGayfbKw" target="_blank" rel="noopener"><span>Gondas · Pokémon</span><span class="tc">Short · 0:23</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=ZZ5tXV3QqCs" target="_blank" rel="noopener"><span>Jefão · RV There Yet</span><span class="tc">Short</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=oC_YOMUB2KQ" target="_blank" rel="noopener"><span>Iluakii · Skills</span><span class="tc">Short</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=EfJvufQ7I7A" target="_blank" rel="noopener"><span>Resgate do Theo, pt. 2</span><span class="tc">Short</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <span class="label">Next step</span>
+      <h2 class="big">Send me <em>one</em> ad.</h2>
+      <p>Send a link to an ad that is running. The 48 hours start as soon as the footage is in.</p>
+      <div class="handles">
+        <div><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/wartamy-santos-469629356/" target="_blank" rel="noopener">Wartamy Santos</a></div>
+        <div><span class="label">X</span><a href="https://x.com/Taixyn_Editor" target="_blank" rel="noopener">@Taixyn_Editor</a></div>
+        <div><span class="label">Email</span><code>taixynedit2026@gmail.com</code></div>
+        <div><span class="label">Discord</span><a href="https://discord.com/users/747612322712780800" target="_blank" rel="noopener">Message on Discord</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span class="tc">Taixyn · Wartamy Santos · Video ad editor</span><span class="tc">Premiere Pro · HyperFrames · AI UGC</span></div>
+</footer>
+
+</body>
+</html>
