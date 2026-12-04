@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Structure after nodenvironment.space: nav, hero (serif headline + avatar with mouse-tracking eyes + rotating 9:16), stats,
+/* Structure after nodenvironment.space: nav, hero (serif headline + avatar sipping coffee (Veo loop, VP9 alpha + mp4 fallback) + rotating 9:16), stats,
    tag marquee, recent work (two auto-scrolling rows + filter), statics, the stack, free trial, FAQ, footer. */
 :root{
   --bg:#050505; --bg-2:#0e0e0f; --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
@@ -61,14 +61,9 @@ header.nav{position:sticky;top:0;z-index:30;background:rgba(5,5,5,.72);backdrop-
 .hero h1 em{font-style:italic}
 .cta-zone{position:relative;margin-top:1.6rem;height:230px}
 .avatar{position:absolute;left:0;top:0;width:200px;display:grid;justify-items:center;text-decoration:none;color:inherit}
-.avatar svg{width:200px;height:auto;display:block;overflow:visible;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+.avatar video{width:200px;height:auto;aspect-ratio:420/410;display:block;background:transparent}
 .avatar .tagbtn{margin-top:-18px;position:relative;background:var(--text);color:var(--bg);font-weight:600;font-size:12.5px;padding:.45rem .9rem;border-radius:999px;box-shadow:0 0 0 5px rgba(255,255,255,.08);transition:transform .2s var(--ease)}
 .avatar:hover .tagbtn{transform:translateY(-2px)}
-/* a slow sip every 7 s: 1.5 s lean back with eyes closing (1.5 / 7 = 21.4%) */
-.avatar .sip{transform-box:view-box;transform-origin:210px 409px;animation:sip 7s ease-in-out 1.2s infinite}
-.avatar .lid{transform-box:view-box;animation:lid 7s ease-in-out 1.2s infinite}
-@keyframes sip{0%{transform:none}8%{transform:rotate(-3.6deg) translateY(-3px)}14%{transform:rotate(-4.2deg) translateY(-3.5px)}21.4%,100%{transform:none}}
-@keyframes lid{0%{transform:none}6%{transform:translateY(13px)}16%{transform:translateY(13px)}21.4%,100%{transform:none}}
 .arrow{position:absolute;left:215px;top:10px;width:170px;overflow:visible}
 .arrow path{stroke:var(--c,var(--accent));transition:stroke .4s}
 .reel{justify-self:center;position:relative;width:min(230px,100%);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#111;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
@@ -165,14 +160,14 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
   .reel{width:min(220px,70vw)}
   .cta-zone{height:215px}
-  .avatar,.avatar svg{width:180px}
+  .avatar,.avatar video{width:180px}
   .arrow{left:190px;top:20px;width:120px}
   .grid3{gap:2rem .5rem}
   .card{width:140px}
   .st{gap:.5rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .track,.belt,.avatar .sip,.avatar .lid{animation:none!important}
+  .track,.belt{animation:none!important}
   html{scroll-behavior:auto}
 }
 </style>
@@ -195,23 +190,10 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
         <h1>Hooks that <em>stick</em>,<br>edits that <em>sell</em>.</h1>
         <div class="cta-zone" id="cta">
           <a class="avatar" href="#free" aria-label="Start free trial">
-            <svg viewBox="0 0 420 409" aria-hidden="true">
-              <defs>
-                <mask id="eyem" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="409"><image href="media/avatar-eyes.png" width="420" height="409"/></mask>
-                <linearGradient id="irisg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0f08"/><stop offset=".55" stop-color="#3d2416"/><stop offset="1" stop-color="#7a5236"/></linearGradient>
-                <linearGradient id="lidg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d6385" stop-opacity=".55"/><stop offset="1" stop-color="#6d6385" stop-opacity="0"/></linearGradient>
-              </defs>
-              <g class="sip">
-              <image href="media/avatar.png" width="420" height="409"/>
-              <g mask="url(#eyem)">
-                <rect x="140" y="150" width="190" height="30" fill="#f6f4f8"/>
-                <g id="irisL"><circle cx="188.6" cy="163.3" r="9.6" fill="url(#irisg)"/><circle cx="188.6" cy="163.8" r="3.9" fill="#0d0704"/><circle cx="191.6" cy="161.2" r="1.5" fill="#fff" opacity=".9"/></g>
-                <g id="irisR"><circle cx="275.9" cy="162.4" r="9.6" fill="url(#irisg)"/><circle cx="275.9" cy="162.9" r="3.9" fill="#0d0704"/><circle cx="278.9" cy="160.3" r="1.5" fill="#fff" opacity=".9"/></g>
-                <rect x="140" y="157" width="190" height="6" fill="url(#lidg)"/>
-                <g class="lid"><rect x="140" y="132" width="190" height="25" fill="#feb18e"/><rect x="140" y="155.4" width="190" height="1.8" fill="#3a1d12" opacity=".75"/></g>
-              </g>
-              </g>
-            </svg>
+            <video autoplay muted loop playsinline preload="auto" poster="media/avatar-sip-poster.png" width="420" height="410" aria-hidden="true">
+              <source src="media/avatar-sip.webm" type='video/webm; codecs="vp9"'>
+              <source src="media/avatar-sip.mp4" type="video/mp4">
+            </video>
             <span class="tagbtn">Start free trial →</span>
           </a>
           <svg class="arrow" viewBox="0 0 170 90" fill="none" aria-hidden="true"><path d="M160 20 C 130 0, 100 4, 112 22 C 122 36, 140 18, 120 10 C 90 0, 60 30, 30 70 M30 70 l2 -16 M30 70 l15 -6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -333,21 +315,10 @@ function nextReel(){
 }
 rv.addEventListener('ended',nextReel); nextReel();
 
-/* avatar eyes follow the pointer */
+/* avatar sip loop: still frame when reduced motion is on */
 (function(){
-  const svg=document.querySelector('.avatar svg'); if(!svg) return;
-  const eyes=[[document.getElementById('irisL'),188.6,163.3],[document.getElementById('irisR'),275.9,162.4]];
-  const MX=5.5, MY=1.8;
-  function look(x,y){
-    const r=svg.getBoundingClientRect(), k=r.width/420;
-    for(const [g,cx,cy] of eyes){
-      const ex=r.left+cx*k, ey=r.top+cy*k, dx=x-ex, dy=y-ey, d=Math.hypot(dx,dy)||1, f=Math.min(1,d/260);
-      g.setAttribute('transform',`translate(${(dx/d*MX*f).toFixed(2)} ${(dy/d*MY*f).toFixed(2)})`);
-    }
-  }
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  window.addEventListener('pointermove',e=>look(e.clientX,e.clientY),{passive:true});
-  window.addEventListener('touchstart',e=>{const t=e.touches[0];if(t)look(t.clientX,t.clientY)},{passive:true});
+  const v=document.querySelector('.avatar video'); if(!v) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
 })();
 
 /* recent work */
