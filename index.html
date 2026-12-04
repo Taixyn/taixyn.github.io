@@ -34,7 +34,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{zoom:1.06;margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;overflow-x:hidden}
+body{zoom:1.155;margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;overflow-x:hidden}
 img,video{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3{margin:0;font-weight:400}
@@ -155,7 +155,7 @@ footer b{color:var(--text);font-weight:600}
 dialog{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;margin:0}
 dialog::backdrop{background:rgba(0,0,0,.9)}
 .stage{position:fixed;inset:0;display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 60px) 16px calc(env(safe-area-inset-bottom,0px) + 24px)}
-.stage video{height:min(78vh,calc((94vw - 32px) * 16 / 9));width:auto;aspect-ratio:9/16;border-radius:16px;background:#000}
+.stage video{height:min(72vh,calc((86vw - 32px) * 16 / 9));width:auto;aspect-ratio:9/16;border-radius:16px;background:#000}
 .close{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(16px,env(safe-area-inset-right,0px));width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:#111;color:#fff;font-size:18px;cursor:pointer}
 
 @media (max-width:760px){
@@ -163,6 +163,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   .hero{padding-top:2.5rem}
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
   .reel{width:min(220px,70vw)}
+  .arrow{left:140px;width:140px}
   .grid3{gap:2rem .5rem}
   .card{width:140px}
   .st{gap:.5rem}
