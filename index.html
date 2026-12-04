@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Structure after nodenvironment.space: nav, hero (serif headline + mascot button + rotating 9:16), stats,
+/* Structure after nodenvironment.space: nav, hero (serif headline + avatar with mouse-tracking eyes + rotating 9:16), stats,
    tag marquee, recent work (two auto-scrolling rows + filter), statics, the stack, free trial, FAQ, footer. */
 :root{
   --bg:#050505; --bg-2:#0e0e0f; --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
@@ -59,16 +59,12 @@ header.nav{position:sticky;top:0;z-index:30;background:rgba(5,5,5,.72);backdrop-
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2rem;align-items:center}
 .hero h1{font-family:var(--serif);font-size:clamp(2.6rem,5.6vw,4rem);line-height:1;letter-spacing:-.01em;margin-top:1rem}
 .hero h1 em{font-style:italic}
-.cta-zone{position:relative;margin-top:2.25rem;height:170px}
-.mascot{position:absolute;left:10px;top:0;width:118px;text-decoration:none;color:inherit;animation:bob 2.4s ease-in-out infinite}
-.mascot svg{width:118px;height:auto;overflow:visible}
-.mascot .body{fill:var(--c,var(--accent));transition:fill .4s}
-.mascot:hover{animation-duration:1s}
-@keyframes bob{50%{transform:translateY(-6px)}}
-.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-.squig{stroke:var(--c,var(--accent));transition:stroke .4s}
-.arrow{position:absolute;left:150px;top:-14px;width:170px;overflow:visible}
+.cta-zone{position:relative;margin-top:1.6rem;height:230px}
+.avatar{position:absolute;left:0;top:0;width:200px;display:grid;justify-items:center;text-decoration:none;color:inherit}
+.avatar svg{width:200px;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+.avatar .tagbtn{margin-top:-18px;position:relative;background:var(--text);color:var(--bg);font-weight:600;font-size:12.5px;padding:.45rem .9rem;border-radius:999px;box-shadow:0 0 0 5px rgba(255,255,255,.08);transition:transform .2s var(--ease)}
+.avatar:hover .tagbtn{transform:translateY(-2px)}
+.arrow{position:absolute;left:215px;top:10px;width:170px;overflow:visible}
 .arrow path{stroke:var(--c,var(--accent));transition:stroke .4s}
 .reel{justify-self:center;position:relative;width:min(230px,100%);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#111;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
 .reel video{width:100%;height:100%;object-fit:cover}
@@ -163,13 +159,15 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   .hero{padding-top:2.5rem}
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
   .reel{width:min(220px,70vw)}
-  .arrow{left:140px;width:140px}
+  .cta-zone{height:215px}
+  .avatar,.avatar svg{width:180px}
+  .arrow{left:190px;top:20px;width:120px}
   .grid3{gap:2rem .5rem}
   .card{width:140px}
   .st{gap:.5rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .track,.belt,.mascot,.eye{animation:none!important}
+  .track,.belt{animation:none!important}
   html{scroll-behavior:auto}
 }
 </style>
@@ -191,18 +189,22 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
         <span class="eyebrow">Video ad editor · Meta &amp; TikTok</span>
         <h1>Hooks that <em>stick</em>,<br>edits that <em>sell</em>.</h1>
         <div class="cta-zone" id="cta">
-          <a class="mascot" href="#free" aria-label="Start free trial">
-            <svg viewBox="0 0 120 150" aria-hidden="true">
-              <g class="squig" fill="none" stroke-width="3" stroke-linecap="round"><path d="M4 30 l10 4 M2 44 l11 0 M6 58 l9 -4"/><path d="M104 14 l4 -9 M112 22 l8 -5"/></g>
-              <rect class="body" x="18" y="12" width="84" height="98" rx="18"/>
-              <rect x="18" y="12" width="84" height="98" rx="18" fill="url(#shine)"/>
-              <circle cx="88" cy="24" r="4" fill="#ff3b30"/>
-              <g class="eye"><ellipse cx="46" cy="48" rx="12" ry="13" fill="#fff"/><circle cx="48" cy="50" r="6" fill="#111"/></g>
-              <g class="eye"><ellipse cx="74" cy="48" rx="12" ry="13" fill="#fff"/><circle cx="76" cy="50" r="6" fill="#111"/></g>
-              <text x="60" y="94" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="10.5" fill="#0b0b0b">Start free trial</text>
-              <rect x="32" y="114" width="56" height="22" rx="6" fill="#1b1b1b"/><rect x="38" y="120" width="44" height="3" rx="1.5" fill="#333"/>
-              <defs><linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+          <a class="avatar" href="#free" aria-label="Start free trial">
+            <svg viewBox="0 0 420 409" aria-hidden="true">
+              <defs>
+                <mask id="eyem" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="409"><image href="media/avatar-eyes.png" width="420" height="409"/></mask>
+                <linearGradient id="irisg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0f08"/><stop offset=".55" stop-color="#3d2416"/><stop offset="1" stop-color="#7a5236"/></linearGradient>
+                <linearGradient id="lidg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d6385" stop-opacity=".55"/><stop offset="1" stop-color="#6d6385" stop-opacity="0"/></linearGradient>
+              </defs>
+              <image href="media/avatar.png" width="420" height="409"/>
+              <g mask="url(#eyem)">
+                <rect x="140" y="150" width="190" height="30" fill="#f6f4f8"/>
+                <g id="irisL"><circle cx="188.6" cy="163.3" r="9.6" fill="url(#irisg)"/><circle cx="188.6" cy="163.8" r="3.9" fill="#0d0704"/><circle cx="191.6" cy="161.2" r="1.5" fill="#fff" opacity=".9"/></g>
+                <g id="irisR"><circle cx="275.9" cy="162.4" r="9.6" fill="url(#irisg)"/><circle cx="275.9" cy="162.9" r="3.9" fill="#0d0704"/><circle cx="278.9" cy="160.3" r="1.5" fill="#fff" opacity=".9"/></g>
+                <rect x="140" y="157" width="190" height="6" fill="url(#lidg)"/>
+              </g>
             </svg>
+            <span class="tagbtn">Start free trial →</span>
           </a>
           <svg class="arrow" viewBox="0 0 170 90" fill="none" aria-hidden="true"><path d="M160 20 C 130 0, 100 4, 112 22 C 122 36, 140 18, 120 10 C 90 0, 60 30, 30 70 M30 70 l2 -16 M30 70 l15 -6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
@@ -311,7 +313,7 @@ const ROT=[-5,3,-2,6,-4,2,-6,4,-3,5,-1,3];
 
 document.getElementById('tags').innerHTML=[...TAGS,...TAGS].map(t=>`<span>${t}</span>`).join('');
 
-/* hero reel: 5 s previews in a loop, mascot color follows */
+/* hero reel: 5 s previews in a loop, arrow color follows */
 const reelOrder=['birthday-rip','ai-ugc-psa','two-rolexes','rip-song','mew-99999','charizard-1999'];
 const COLORS=['#49d6ac','#ff6a3d','#4d7cff','#ff5fb8'];
 const rv=document.getElementById('reelv'), cta=document.getElementById('cta');
@@ -322,6 +324,23 @@ function nextReel(){
   rv.play().catch(()=>{}); cta.style.setProperty('--c',COLORS[ri%COLORS.length]); ri++;
 }
 rv.addEventListener('ended',nextReel); nextReel();
+
+/* avatar eyes follow the pointer */
+(function(){
+  const svg=document.querySelector('.avatar svg'); if(!svg) return;
+  const eyes=[[document.getElementById('irisL'),188.6,163.3],[document.getElementById('irisR'),275.9,162.4]];
+  const MX=5.5, MY=1.8;
+  function look(x,y){
+    const r=svg.getBoundingClientRect(), k=r.width/420;
+    for(const [g,cx,cy] of eyes){
+      const ex=r.left+cx*k, ey=r.top+cy*k, dx=x-ex, dy=y-ey, d=Math.hypot(dx,dy)||1, f=Math.min(1,d/260);
+      g.setAttribute('transform',`translate(${(dx/d*MX*f).toFixed(2)} ${(dy/d*MY*f).toFixed(2)})`);
+    }
+  }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  window.addEventListener('pointermove',e=>look(e.clientX,e.clientY),{passive:true});
+  window.addEventListener('touchstart',e=>{const t=e.touches[0];if(t)look(t.clientX,t.clientY)},{passive:true});
+})();
 
 /* recent work */
 const rows=document.getElementById('rows');
