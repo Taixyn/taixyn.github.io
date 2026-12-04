@@ -182,9 +182,28 @@ footer{border-top:1px solid var(--line);padding-block:1.4rem calc(1.4rem + env(s
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;font-size:12px;color:var(--muted)}
 footer b{color:var(--text);font-weight:600}
 
+/* Contact picker */
+#contact{width:min(400px,calc((100vw - 32px) / 1.155));height:fit-content;max-height:calc((100vh - 32px) / 1.155);overflow:auto;margin:auto;inset:0;position:fixed;background:#121213;border:1px solid var(--line-2);border-radius:22px;padding:1.6rem 1.5rem 1.5rem;color:var(--text);box-shadow:0 40px 80px -20px rgba(0,0,0,.8)}
+#contact::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#contact[open]{animation:pop .28s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+#contact h3{font-family:var(--serif);font-size:2rem;line-height:1.05;padding-right:2.5rem}
+#contact h3 em{font-style:italic}
+#contact p{color:var(--muted);font-size:14px;margin:.7rem 0 1.3rem}
+#contact .x{position:absolute;top:1.1rem;right:1.1rem;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--text);font-size:15px;cursor:pointer}
+#contact .x:hover{background:rgba(255,255,255,.06)}
+.opt{display:flex;align-items:center;gap:.9rem;padding:.85rem 1rem;border:1px solid var(--line-2);border-radius:14px;text-decoration:none;margin-top:.65rem;transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.opt:hover{border-color:var(--accent);background:rgba(73,214,172,.06);transform:translateY(-1px)}
+.opt .ic{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center}
+.opt .ic svg{width:19px;height:19px}
+.opt b{display:block;font-size:15px;font-weight:600}
+.opt small{display:block;font-size:12.5px;color:var(--muted);margin-top:.1rem}
+.opt .go{margin-left:auto;color:var(--muted);font-size:14px}
+.opt:hover .go{color:var(--accent)}
+
 /* Player */
-dialog{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;margin:0}
-dialog::backdrop{background:rgba(0,0,0,.9)}
+#player{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;margin:0}
+#player::backdrop{background:rgba(0,0,0,.9)}
 .stage{position:fixed;inset:0;display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 60px) 16px calc(env(safe-area-inset-bottom,0px) + 24px)}
 .stage video{height:min(72vh,calc((86vw - 32px) * 16 / 9));width:auto;aspect-ratio:9/16;border-radius:16px;background:#000}
 .close{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(16px,env(safe-area-inset-right,0px));width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:#111;color:#fff;font-size:18px;cursor:pointer}
@@ -214,7 +233,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   <div class="wrap">
     <div class="left"><a class="brand" href="#top"><img src="media/brand-head.png" alt="">Taixyn</a><span class="tc" id="tc" aria-hidden="true">00:00:<b>00</b>:00</span></div>
     <nav><a href="#work">Work</a><a href="#stats">Results</a><a href="#faq">FAQ</a></nav>
-    <a class="pillbtn" href="#free">Free trial</a>
+    <a class="pillbtn" href="#free" data-contact>Free trial</a>
   </div>
   <div class="tl" id="tl" aria-hidden="true"><span class="fill"></span><span class="head"></span></div>
 </header>
@@ -226,7 +245,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
         <span class="eyebrow mk"><i></i><time>00:00:00</time> Video ad editor · Meta &amp; TikTok</span>
         <h1>Hooks that <em>stick</em>,<br>edits that <em>sell</em>.</h1>
         <div class="cta-zone" id="cta">
-          <a class="avatar" href="#free" aria-label="Start free trial">
+          <a class="avatar" href="#free" data-contact aria-label="Start free trial">
             <video autoplay muted loop playsinline preload="auto" poster="media/avatar-sip-poster.png" width="420" height="410" aria-hidden="true">
               <source src="media/avatar-sip.webm" type='video/webm; codecs="vp9"'>
               <source src="media/avatar-sip.mp4" type="video/mp4">
@@ -289,7 +308,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
       <span class="eyebrow mk center"><i></i><time>00:00:24</time> The offer</span>
       <h2>Your first test is <em>free</em>.</h2>
       <p>Send one ad that is running, or the raw footage. Get three variations back in 48 hours: new hooks, pacing and captions. If the numbers work, we scale. If not, it cost you nothing.</p>
-      <a class="bigbtn" href="https://www.linkedin.com/in/wartamy-santos-469629356/" target="_blank" rel="noopener">Start free trial →</a>
+      <a class="bigbtn" href="#free" data-contact>Start free trial →</a>
       <div class="socials">
         <a href="https://x.com/Taixyn_Editor" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
         <a href="https://www.linkedin.com/in/wartamy-santos-469629356/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
@@ -317,6 +336,21 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
 <footer>
   <div class="wrap"><b>Taixyn</b><span>Brazil, UTC−3 · available worldwide</span><span>2026</span></div>
 </footer>
+
+<dialog id="contact" aria-labelledby="ct-h">
+  <button class="x" type="button" aria-label="Close">✕</button>
+  <h3 id="ct-h">Where should we <em>talk</em>?</h3>
+  <p>Pick the app you already use and send me a message. The 48 hours start when the footage is in.</p>
+  <a class="opt" id="ct-wa" href="https://wa.me/5577991548458?text=Hi%20Taixyn!%20I%27d%20like%20to%20start%20the%20free%20test." target="_blank" rel="noopener">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg></span>
+    <span><b>WhatsApp</b><small>+55 77 99154-8458</small></span><span class="go">↗</span></a>
+  <a class="opt" href="https://www.linkedin.com/in/wartamy-santos-469629356/" target="_blank" rel="noopener">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></span>
+    <span><b>LinkedIn</b><small>Message me on LinkedIn</small></span><span class="go">↗</span></a>
+  <a class="opt" href="https://discord.com/users/747612322712780800" target="_blank" rel="noopener">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 5.3A16.6 16.6 0 0 0 15.9 4l-.5 1a15.3 15.3 0 0 0-6.8 0l-.5-1A16.6 16.6 0 0 0 4 5.3C1.4 9.2.7 13 1 16.8a16.8 16.8 0 0 0 5.1 2.6l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 12.2 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.7 16.7 0 0 0 5.1-2.6c.4-4.4-.7-8.2-3-11.5zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></span>
+    <span><b>Discord</b><small>Send me a direct message</small></span><span class="go">↗</span></a>
+</dialog>
 
 <dialog id="player" aria-label="Video player">
   <button class="close" type="button" aria-label="Close">✕</button>
@@ -403,6 +437,13 @@ fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 render('all');
 
 document.getElementById('pile').innerHTML=TOOLS.map(([n,ab,bg,ic],i)=>`<span class="tool" style="--bgc:${bg};--ic:${ic};--r:${ROT[i]}deg"><i>${ab}</i>${n}</span>`).join('');
+
+/* contact picker: every Free trial button opens it */
+const ct=document.getElementById('contact');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-contact]');if(!b)return;e.preventDefault();ct.showModal()});
+ct.querySelector('.x').addEventListener('click',()=>ct.close());
+ct.addEventListener('click',e=>{if(e.target!==ct)return;const r=ct.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)ct.close()});
+ct.querySelectorAll('.opt').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>ct.close(),300)));
 
 /* player */
 const dlg=document.getElementById('player'), pv=document.getElementById('pv');
