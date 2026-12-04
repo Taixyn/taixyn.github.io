@@ -63,11 +63,18 @@ header.nav{position:sticky;top:0;z-index:30;background:rgba(5,5,5,.72);backdrop-
 
 /* Scroll timeline under the nav */
 .tl{position:absolute;left:0;right:0;bottom:0;height:12px;pointer-events:none}
+.tl .head{z-index:1;pointer-events:none}
 .tl::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
 .tl .fill{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,rgba(73,214,172,.15),var(--accent))}
 .tl .head{position:absolute;bottom:0;left:0;width:2px;height:12px;background:var(--accent);transform:translateX(-1px)}
 .tl .head::before{content:"";position:absolute;left:-4px;top:-2px;width:10px;height:7px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
-.tl .m{position:absolute;bottom:2px;width:7px;height:8px;margin-left:-3.5px;background:var(--m);opacity:.85;clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%)}
+.tl .m{position:absolute;bottom:0;width:22px;height:18px;margin-left:-11px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto}
+.tl .m::before{content:"";position:absolute;left:7.5px;bottom:2px;width:7px;height:8px;background:var(--m);opacity:.7;clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%);transition:transform .2s var(--ease),opacity .2s}
+.tl .m:hover::before,.tl .m.on::before{opacity:1;transform:scale(1.35) translateY(-1px)}
+.tl .m::after{content:attr(data-label);position:absolute;top:calc(100% + 6px);left:50%;transform:translate(-50%,-3px);white-space:nowrap;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:#151516;border:1px solid var(--line-2);color:var(--text);padding:.2rem .5rem;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.tl .m:hover::after,.tl .m:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.tl .m[data-edge=l]::after{left:2px;transform:translateY(-3px)} .tl .m[data-edge=l]:hover::after{transform:none}
+.tl .m[data-edge=r]::after{left:auto;right:2px;transform:translateY(-3px)} .tl .m[data-edge=r]:hover::after{transform:none}
 /* Section markers (Premiere-style) */
 .mk{display:inline-block}
 .mk i{display:inline-block;width:9px;height:11px;margin-right:.55rem;vertical-align:-1px;background:var(--m,var(--accent));clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%)}
@@ -396,23 +403,32 @@ rv.addEventListener('ended',nextReel); nextReel();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
 })();
 
-/* scroll timeline: the page plays like a 30 s ad */
+/* scroll timeline: the page plays like a 30 s ad. Each marker sits where its section reaches the nav,
+   so the playhead crosses a marker exactly when that section arrives; click a marker to jump there. */
 (function(){
-  const tl=document.getElementById('tl'), tc=document.getElementById('tc'); if(!tl) return;
+  const tl=document.getElementById('tl'), tc=document.getElementById('tc'), nav=document.querySelector('header.nav'); if(!tl) return;
   const fill=tl.querySelector('.fill'), head=tl.querySelector('.head'), secs=[...document.querySelectorAll('main section[data-m]')];
   const TOTAL=30, FPS=24, pad=n=>String(n).padStart(2,'0');
-  function marks(){
-    tl.querySelectorAll('.m').forEach(x=>x.remove());
-    const max=document.documentElement.scrollHeight-innerHeight;
-    secs.forEach(s=>{const y=s.getBoundingClientRect().top+scrollY;const m=document.createElement('span');m.className='m';m.style.setProperty('--m',s.dataset.m);m.style.left=Math.min(99.5,Math.max(.5,y/max*100))+'%';tl.appendChild(m)});
-  }
+  const maxS=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  const target=sec=>Math.max(0,Math.min(maxS(),sec.getBoundingClientRect().top+scrollY-nav.getBoundingClientRect().height));
+  const btns=secs.map(sec=>{
+    const b=document.createElement('button'); b.type='button'; b.className='m'; b.style.setProperty('--m',sec.dataset.m);
+    const lab=(sec.querySelector('.mk')?.textContent||sec.id||'').replace(/\s+/g,' ').trim();
+    b.dataset.label=lab; b.setAttribute('aria-label','Go to '+lab);
+    b.addEventListener('click',()=>scrollTo({top:target(sec),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+    tl.appendChild(b); return b;
+  });
+  tl.setAttribute('aria-hidden','false');
+  function place(){const m=maxS();secs.forEach((sec,i)=>{const x=target(sec)/m*100;btns[i].style.left=x+'%';btns[i].dataset.edge=x<12?'l':x>88?'r':''})}
   function tick(){
-    const max=document.documentElement.scrollHeight-innerHeight, p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    const m=maxS(), p=Math.min(1,Math.max(0,scrollY/m));
     fill.style.width=head.style.left=(p*100)+'%';
     const f=Math.round(p*TOTAL*FPS); tc.innerHTML=`00:00:<b>${pad(Math.floor(f/FPS))}</b>:${pad(f%FPS)}`;
+    let cur=0; secs.forEach((sec,i)=>{if(target(sec)<=scrollY+4)cur=i}); btns.forEach((b,i)=>b.classList.toggle('on',i===cur));
   }
-  addEventListener('scroll',tick,{passive:true}); addEventListener('resize',()=>{marks();tick()});
-  addEventListener('load',()=>{marks();tick()}); marks(); tick();
+  addEventListener('scroll',tick,{passive:true});
+  new ResizeObserver(()=>{place();tick()}).observe(document.body);
+  addEventListener('load',()=>{place();tick()}); place(); tick();
 })();
 
 /* recent work */
