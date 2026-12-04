@@ -158,7 +158,9 @@ header.nav{position:sticky;top:0;z-index:30;background:rgba(5,5,5,.72);backdrop-
 .pile{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem .5rem;max-width:620px;margin:2rem auto 0}
 .tool{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem .9rem .55rem .55rem;border-radius:12px;font-weight:600;font-size:14px;color:#151515;background:var(--bgc);transform:rotate(var(--r));box-shadow:0 5px 0 rgba(0,0,0,.35),0 14px 24px -10px rgba(0,0,0,.6);transition:transform .25s var(--ease)}
 .tool:hover{transform:rotate(0deg) translateY(-4px)}
-.tool i{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:var(--ic)}
+.tool i{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;overflow:hidden;background:var(--ic)}
+.tool i img{width:15px;height:15px}
+.tool i.full img{width:100%;height:100%}
 
 /* Free */
 .free{padding-block:4rem;text-align:center}
@@ -380,7 +382,7 @@ const ADS=[
 ];
 const FILTERS=[['all','All'],['ugc','Creator UGC'],['ai','AI & sound'],['bf','Black Friday'],['hook','Hook tests']];
 const TAGS=['Meta','TikTok','Reels','YouTube Shorts','Creator UGC','AI UGC','AI song ads','ASMR','Hook tests','Statics','Direct response','Resizes'];
-const TOOLS=[['Premiere Pro','Pr','#c9c4ff','#2a1a6e'],['HyperFrames','HF','#b8f5e0','#127a5b'],['ElevenLabs','11','#e8e8e8','#111'],['Seedance','Sd','#ffe6a8','#b07a00'],['Kling','K','#c9f2ff','#0b6c8a'],['HeyGen','HG','#d9ccff','#5b34d6'],['GPT Image','AI','#d8f5d0','#2f7d32'],['Topaz','Tz','#bfe0ff','#1d5fae'],['Whisper','Wh','#f3f3f3','#444'],['Frame.io','F','#c9d4ff','#3346c9'],['Notion','N','#efefef','#111'],['Claude','C','#ffd7c2','#c6542b']];
+const TOOLS=[['Premiere Pro','premiere.svg','#c9c4ff','#2a1a6e'],['HyperFrames','hyperframes.png','#b8f5e0','#0b0b0b'],['ElevenLabs','elevenlabs.svg','#e8e8e8','#111'],['Seedance','seedance.svg','#ffe6a8','#1f5fd6'],['Kling','kling.svg','#c9f2ff','#0b6c8a'],['HeyGen','heygen.png','#d9ccff','transparent'],['GPT Image','openai.svg','#d8f5d0','#111'],['Topaz','topaz.png','#bfe0ff','#111'],['Whisper','openai.svg','#f3f3f3','#444'],['Frame.io','frameio.png','#c9d4ff','#000'],['Notion','notion.svg','#efefef','#111'],['Claude','claude.svg','#ffd7c2','#c6542b']];
 const ROT=[-5,3,-2,6,-4,2,-6,4,-3,5,-1,3];
 
 document.getElementById('tags').innerHTML=[...TAGS,...TAGS].map(t=>`<span>${t}</span>`).join('');
@@ -457,7 +459,7 @@ const watch=()=>rows.querySelectorAll('video[data-src]').forEach(v=>lazy.observe
 const _render=render; render=f=>{lazy.disconnect();_render(f);watch()};
 render('all');
 
-document.getElementById('pile').innerHTML=TOOLS.map(([n,ab,bg,ic],i)=>`<span class="tool" style="--bgc:${bg};--ic:${ic};--r:${ROT[i]}deg"><i>${ab}</i>${n}</span>`).join('');
+document.getElementById('pile').innerHTML=TOOLS.map(([n,ab,bg,ic],i)=>`<span class="tool" style="--bgc:${bg};--ic:${ic};--r:${ROT[i]}deg"><i class="${ab.endsWith('.png')?'full':''}"><img src="media/stack/${ab}" alt=""></i>${n}</span>`).join('');
 
 /* contact picker: every Free trial button opens it */
 const ct=document.getElementById('contact');
