@@ -61,9 +61,14 @@ header.nav{position:sticky;top:0;z-index:30;background:rgba(5,5,5,.72);backdrop-
 .hero h1 em{font-style:italic}
 .cta-zone{position:relative;margin-top:1.6rem;height:230px}
 .avatar{position:absolute;left:0;top:0;width:200px;display:grid;justify-items:center;text-decoration:none;color:inherit}
-.avatar svg{width:200px;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+.avatar svg{width:200px;height:auto;display:block;overflow:visible;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
 .avatar .tagbtn{margin-top:-18px;position:relative;background:var(--text);color:var(--bg);font-weight:600;font-size:12.5px;padding:.45rem .9rem;border-radius:999px;box-shadow:0 0 0 5px rgba(255,255,255,.08);transition:transform .2s var(--ease)}
 .avatar:hover .tagbtn{transform:translateY(-2px)}
+/* a slow sip every 7 s: 1.5 s lean back with eyes closing (1.5 / 7 = 21.4%) */
+.avatar .sip{transform-box:view-box;transform-origin:210px 409px;animation:sip 7s ease-in-out 1.2s infinite}
+.avatar .lid{transform-box:view-box;animation:lid 7s ease-in-out 1.2s infinite}
+@keyframes sip{0%{transform:none}8%{transform:rotate(-3.6deg) translateY(-3px)}14%{transform:rotate(-4.2deg) translateY(-3.5px)}21.4%,100%{transform:none}}
+@keyframes lid{0%{transform:none}6%{transform:translateY(13px)}16%{transform:translateY(13px)}21.4%,100%{transform:none}}
 .arrow{position:absolute;left:215px;top:10px;width:170px;overflow:visible}
 .arrow path{stroke:var(--c,var(--accent));transition:stroke .4s}
 .reel{justify-self:center;position:relative;width:min(230px,100%);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#111;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
@@ -167,7 +172,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   .st{gap:.5rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .track,.belt{animation:none!important}
+  .track,.belt,.avatar .sip,.avatar .lid{animation:none!important}
   html{scroll-behavior:auto}
 }
 </style>
@@ -196,12 +201,15 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
                 <linearGradient id="irisg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0f08"/><stop offset=".55" stop-color="#3d2416"/><stop offset="1" stop-color="#7a5236"/></linearGradient>
                 <linearGradient id="lidg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d6385" stop-opacity=".55"/><stop offset="1" stop-color="#6d6385" stop-opacity="0"/></linearGradient>
               </defs>
+              <g class="sip">
               <image href="media/avatar.png" width="420" height="409"/>
               <g mask="url(#eyem)">
                 <rect x="140" y="150" width="190" height="30" fill="#f6f4f8"/>
                 <g id="irisL"><circle cx="188.6" cy="163.3" r="9.6" fill="url(#irisg)"/><circle cx="188.6" cy="163.8" r="3.9" fill="#0d0704"/><circle cx="191.6" cy="161.2" r="1.5" fill="#fff" opacity=".9"/></g>
                 <g id="irisR"><circle cx="275.9" cy="162.4" r="9.6" fill="url(#irisg)"/><circle cx="275.9" cy="162.9" r="3.9" fill="#0d0704"/><circle cx="278.9" cy="160.3" r="1.5" fill="#fff" opacity=".9"/></g>
                 <rect x="140" y="157" width="190" height="6" fill="url(#lidg)"/>
+                <g class="lid"><rect x="140" y="132" width="190" height="25" fill="#feb18e"/><rect x="140" y="155.4" width="190" height="1.8" fill="#3a1d12" opacity=".75"/></g>
+              </g>
               </g>
             </svg>
             <span class="tagbtn">Start free trial →</span>
